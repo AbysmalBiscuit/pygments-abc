@@ -1,0 +1,32 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "pygments-abc"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "pygments",
+]
+
+
+[project.entry-points."pygments.styles"]
+"abc" = "pygments_abc.abc:ABCStyle"
+
+[tool.hatch]
+packages = [
+    { include = "pygments_abc" },
+]
+
+[tool.hatch.build.targets.sdist]
+# Ensure that abc.py is included in source distributions.
+include = ["pygments_abc/abc.py"]
+
+
+[tool.hatch.build.targets.wheel]
+# Ensure that abc.py is included in wheel distributions.
+include = ["pygments_abc/abc.py"]
+
