@@ -1,13 +1,12 @@
-"""
-pygments.styles.abc
-~~~~~~~~~~~~~~~~~~~~~~~~~
-
-ABC by Lev Velykoivanenko
+"""ABC by Lev Velykoivanenko.
 
 A Pygments style for the ABC theme (licensed under GPLv3).
+
+Copyright (C) 2021-2025 Lev Velykoivanenko
 """
 
-__all__ = ["ABCStyle"]
+__version__ = "0.1.0"
+__all__: list[str] = ["ABCStyle"]
 
 from dataclasses import dataclass
 from typing import ClassVar
@@ -191,7 +190,7 @@ class ABCStyle(Style):
         Generic.Subheading: Colors.diff_location,
         Generic.Traceback: Colors.error_simple,
     }
-    background_color = Colors.background
-    highlight_color = Colors.highlight
-    line_number_color = Colors.line_numbers
-    line_number_background_color = Colors.line_numbers_bg
+    background_color: str = Colors.background
+    highlight_color: str = Colors.highlight
+    line_number_color: str = Colors.line_numbers
+    line_number_background_color: str = Colors.line_numbers_bg
