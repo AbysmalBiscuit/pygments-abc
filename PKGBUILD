@@ -10,7 +10,7 @@ license=('GPL')
 depends=("python" "python-pygments")
 makedepends=("perl")
 source=("file://pygments_abc/abc.py")
-sha256sums=("36ec6c2e6dee88bb4480978f7bb1ba3030776a9129fabef28f2734f590c754e6")
+sha256sums=("3088995f486e2a698014922f888b352c08d5a5516a86655a6a21e478710dac6a")
 
 package() {
     python_version=$(pacman -Q python | perl -pe 's:.* (\d\.\d).*:\1:')
