@@ -1,0 +1,154 @@
+extend-exclude = [
+    # "!/tests",
+    # "!tests/**.py",
+    # "!/scripts",
+    # "!scripts/**.py",
+    # ".py",  # Exclude files in root
+    "**/__pycache__",
+    "**/docs/_build",
+    "**/node_modules",
+    # "**/.env*",
+    # "**.ini",
+    # "**.sh",
+    # "**.mako",
+    # "**.md",
+]
+
+extend-include = [
+    "pygments_abc",
+    "pygments_abc/**.py",
+    "tests/**.py",
+    "scripts/**.py",
+]
+
+line-length = 100
+indent-width = 4
+target-version = "py312"
+#unsafe-fixes = true
+
+[format]
+# Like Black, use double quotes for strings.
+quote-style = "double"
+
+# Like Black, indent with spaces, rather than tabs.
+indent-style = "space"
+
+# Like Black, respect magic trailing commas.
+skip-magic-trailing-comma = false
+
+# Like Black, automatically detect the appropriate line ending.
+line-ending = "auto"
+
+# Enable auto-formatting of code examples in docstrings. Markdown,
+# reStructuredText code/literal blocks and doctests are all supported.
+docstring-code-format = true
+docstring-code-line-length = 88
+
+preview = true
+
+[lint]
+select = [
+    "A",
+    "ARG",
+    "ASYNC",
+    "B",
+    "BLE",
+    "C",
+    "COM",
+    "DTZ",
+    "E",
+    "EM",
+    "EXE",
+    "F",
+    "FA",
+    "FBT",
+    "FLY",
+    "G",
+    "I",
+    "ICN",
+    "INP",
+    "INT",
+    "ISC",
+    "LOG",
+    "N",
+    "PERF",
+    "PGH",
+    "PIE",
+    "PLC",
+    "PLE",
+    # "PLR",
+    "PLW",
+    "PT",
+    "PYI",
+    "RET",
+    "RSE",
+    "RUF",
+    "S",
+    "SIM",
+    "SLF",
+    "SLOT",
+    "T",
+    "TC",
+    "TD",
+    "TID",
+    "TRY",
+    "UP",
+    "W",
+    "YTT",
+]
+ignore = [
+    "C901",
+    "COM812",
+    "COM812",
+    "COM819",
+    "D206",
+    "D300",
+    "E111",
+    "E114",
+    "E117",
+    "ISC002",
+    "Q000",
+    "Q001",
+    "Q002",
+    "Q003",
+    "SIM105",
+    "TC006",
+    "W191",
+]
+
+extend-select = ["D"]
+
+preview = true
+
+# Allow fix for all enabled rules (when `--fix`) is provided.
+#fixable = ["ALL"]
+unfixable = ["F401"]
+
+# Allow unused variables when underscore-prefixed.
+dummy-variable-rgx = "^(_+|(_+[a-zA-Z0-9_]*[a-zA-Z0-9]+?))$"
+
+[lint.per-file-ignores]
+"__init__.py" = ["E402"]
+"**/{tests,docs,tools}/*" = ["E402"]
+"**/scripts/*" = ["INP001", "T201"]
+"**/tests/**/*" = ["PLC1901", "PLR2004", "PLR6301", "S", "TID252"]
+
+[lint.flake8-tidy-imports]
+ban-relative-imports = "all"
+
+[lint.flake8-pytest-style]
+fixture-parentheses = false
+mark-parentheses = false
+
+[lint.isort]
+known-first-party = ["pygments_abc"]
+
+[lint.pycodestyle]
+max-doc-length = 88
+
+[lint.pydocstyle]
+# Use Google-style docstrings.
+convention = "google"
+
+[lint.pylint]
+allow-dunder-method-names = ["__tablename__", "__table_args__"]
